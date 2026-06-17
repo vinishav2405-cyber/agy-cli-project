@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScholarSync - Student Dashboard & Analytics Hub</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- ================= LEFT SIDEBAR: Academic Modules ================= -->
+        <aside class="sidebar left-sidebar">
+            <div class="brand-section">
+                <div class="logo-container">
+                    <i class="fa-solid fa-graduation-cap brand-icon"></i>
+                    <span class="brand-name">ScholarSync</span>
+                </div>
+                <span class="grade-badge">Grade 12 (Science/CS)</span>
+            </div>
+
+            <!-- Subject Progress Overview -->
+            <div class="sidebar-section">
+                <h3 class="section-title">Academic Modules</h3>
+                
+                <div class="subject-accordion" id="subjectAccordion">
+                    <!-- Mathematics -->
+                    <div class="subject-card active" data-subject="Mathematics">
+                        <div class="subject-header">
+                            <div class="subject-info">
+                                <i class="fa-solid fa-calculator math-color icon"></i>
+                                <span class="subject-name">Mathematics</span>
+                            </div>
+                            <span class="subject-progress-text">0%</span>
+                        </div>
+                        <div class="subject-progress-bar-container">
+                            <div class="subject-progress-bar math-bg" style="width: 0%"></div>
+                        </div>
+                        <ul class="topic-list">
+                            <li class="topic-item" data-topic-id="math-1">
+                                <div class="topic-status-check"><i class="fa-regular fa-circle"></i></div>
+                                <span class="topic-name">Relations & Functions</span>
+                            </li>
+                            <li class="topic-item" data-topic-id="math-2">
+                                <div class="topic-status-check"><i class="fa-regular fa-circle"></i></div>
+                                <span class="topic-name">Matrices & Determinants</span>
+                            </li>
+                            <li class="topic-item" data-topic-id="math-3">
+                                <div class="topic-status-check"><i class="fa-regular fa-circle"></i></div>
+                                <span class="topic-name">Calculus</span>
+                            </li>
+                            <li class="topic-item" data-topic-id="math-4">
+                                <div class="topic-status-check"><i class="fa-regular fa-circle"></i></div>
+                                <span class="topic-name">Probability</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Physics -->
+                    <div class="subject-card" data-subject="Physics">
+                        <div class="subject-header">
+                            <div class="subject-info">
+                                <i class="fa-solid fa-atom physics-color icon"></i>
+                                <span class="subject-name">Physics</span>
+                            </div>
+                            <span class="subject-progress-text">0%</span>
+                        </div>
+                        <div class="subject-progress-bar-container">
+                            <div class="subject-progress-bar physics-bg" style="width: 0%"></div>
+                        </div>
+                        <ul class="topic-list">
+                            <li class="topic-item" data-topic-id="phys-1">
+                                <div class="topic-status-check"><i class="fa-regular fa-circle"></i></div>
+                                <span class="topic-name">Electrostatics</span>
+                            </li>
+                            <li class="topic-item" data-topic-id="phys-2">
+                                <div class="topic-status-check"><i class="fa-regular fa-circle"></i></div>
+                                <span class="topic-name">Optics</span>
+                            </li>
+                            <li class="topic-item" data-topic-id="phys-3">
+                                <div class="topic-status-check"><i class="fa-regular fa-circle"></i></div>
+                                <span class="topic-name">Semiconductor Devices</span>
+                            </li>
+                            <li class="topic-item" data-topic-id="phys-4">
+                                <div class="topic-status-check"><i class="fa-regular fa-circle"></i></div>
+                                <span class="topic-name">Electromagnetic Induction</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Chemistry -->
+                    <div class="subject-card" data-subject="Chemistry">
+                        <div class="subject-header">
+                            <div class="subject-info">
+                                <i class="fa-solid fa-flask chemistry-color icon"></i>
+                                <span class="subject-name">Chemistry</span>
+                            </div>
+                            <span class="subject-progress-text">0%</span>
+                        </div>
+                        <div class="subject-progress-bar-container">
+                            <div class="subject-progress-bar chemistry-bg" style="width: 0%"></div>
+                        </div>
+                        <ul class="topic-list">
+                            <li class="topic-item" data-topic-id="chem-1">
+                                <div class="topic-status-check"><i class="fa-regular fa-circle"></i></div>
+                                <span class="topic-name">Solutions</span>
+                            </li>
+                            <li class="topic-item" data-topic-id="chem-2">
+                                <div class="topic-status-check"><i class="fa-regular fa-circle"></i></div>
+                                <span class="topic-name">Chemical Kinetics</span>
+                            </li>
+                            <li class="topic-item" data-topic-id="chem-3">
+                                <div class="topic-status-check"><i class="fa-regular fa-circle"></i></div>
+                                <span class="topic-name">Organic Chemistry</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Computer Science -->
+                    <div class="subject-card" data-subject="Computer Science">
+                        <div class="subject-header">
+                            <div class="subject-info">
+                                <i class="fa-solid fa-code cs-color icon"></i>
+                                <span class="subject-name">Computer Science</span>
+                            </div>
+                            <span class="subject-progress-text">0%</span>
+                        </div>
+                        <div class="subject-progress-bar-container">
+                            <div class="subject-progress-bar cs-bg" style="width: 0%"></div>
+                        </div>
+                        <ul class="topic-list">
+                            <li class="topic-item" data-topic-id="cs-1">
+                                <div class="topic-status-check"><i class="fa-regular fa-circle"></i></div>
+                                <span class="topic-name">Python Programming</span>
+                            </li>
+                            <li class="topic-item" data-topic-id="cs-2">
+                                <div class="topic-status-check"><i class="fa-regular fa-circle"></i></div>
+                                <span class="topic-name">Database Management & SQL</span>
+                            </li>
+                            <li class="topic-item" data-topic-id="cs-3">
+                                <div class="topic-status-check"><i class="fa-regular fa-circle"></i></div>
+                                <span class="topic-name">Computer Networks</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Progress Stats -->
+            <div class="sidebar-footer">
+                <div class="streak-card">
+                    <i class="fa-solid fa-fire streak-icon animate-bounce"></i>
+                    <div>
+                        <div class="streak-count" id="streakCounter">5 Days</div>
+                        <div class="streak-label">Study Streak</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ================= CENTER PANEL: Main Feed & Quiz ================= -->
+        <main class="main-content">
+            
+            <!-- Header Section -->
+            <header class="main-header">
+                <div class="welcome-section">
+                    <h1 class="welcome-title" id="welcomeGreeting">Good Morning, Scholar!</h1>
+                    <p class="welcome-subtitle">Stay curious. Here are your updates and tasks for today.</p>
+                </div>
+                <div class="date-widget">
+                    <i class="fa-regular fa-calendar-days"></i>
+                    <span id="currentDateDisplay">June 17, 2026</span>
+                </div>
+            </header>
+
+            <!-- Progress Tracker Section -->
+            <section class="dashboard-metrics-grid">
+                <div class="metric-card bg-gradient-blue">
+                    <div class="metric-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <div class="metric-data">
+                        <span class="metric-value" id="overallProgressVal">0%</span>
+                        <span class="metric-label">Overall Completion</span>
+                    </div>
+                </div>
+                <div class="metric-card bg-gradient-purple">
+                    <div class="metric-icon"><i class="fa-solid fa-trophy"></i></div>
+                    <div class="metric-data">
+                        <span class="metric-value" id="quizScoreVal">0/0</span>
+                        <span class="metric-label">Quiz Accuracy</span>
+                    </div>
+                </div>
+                <div class="metric-card bg-gradient-orange">
+                    <div class="metric-icon"><i class="fa-solid fa-list-check"></i></div>
+                    <div class="metric-data">
+                        <span class="metric-value" id="completedCountVal">0/14</span>
+                        <span class="metric-label">Topics Completed</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Flex Grid (BigQuery Release Notes & Quiz Box) -->
+            <div class="dashboard-grid">
+                
+                <!-- BigQuery Release Notes Container -->
+                <div class="dashboard-card notes-container">
+                    <div class="card-header">
+                        <div class="header-title-container">
+                            <i class="fa-solid fa-database db-icon"></i>
+                            <h2>BigQuery Release Notes</h2>
+                        </div>
+                        <div class="feed-controls">
+                            <!-- Search Input -->
+                            <div class="search-box">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="feedSearch" placeholder="Search releases...">
+                            </div>
+                            <!-- Filter Buttons -->
+                            <div class="filter-dropdown-container">
+                                <select id="feedFilter">
+                                    <option value="All">All Types</option>
+                                    <option value="Feature">Features</option>
+                                    <option value="Announcement">Announcements</option>
+                                    <option value="Issue">Issues</option>
+                                    <option value="Change">Changes</option>
+                                    <option value="Deprecation">Deprecations</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body feed-scroll" id="releaseNotesFeed">
+                        <!-- Loading State -->
+                        <div class="loading-state">
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+                            <p>Fetching latest release notes from Google Cloud feeds...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quiz Box Container -->
+                <div class="dashboard-card quiz-container">
+                    <div class="card-header">
+                        <div class="header-title-container">
+                            <i class="fa-solid fa-circle-question quiz-icon"></i>
+                            <h2>Practice Quiz Box</h2>
+                        </div>
+                        <div class="quiz-subject-selector">
+                            <span class="current-quiz-subject" id="activeQuizSubject">Mathematics</span>
+                        </div>
+                    </div>
+                    <div class="card-body" id="quizBoxBody">
+                        <!-- Default Quiz Screen -->
+                        <div class="quiz-screen" id="quizStartScreen">
+                            <i class="fa-solid fa-brain quiz-start-icon"></i>
+                            <h3>Test Your Understanding!</h3>
+                            <p>Generate a practice quiz for the active module on your left panel.</p>
+                            <button class="btn btn-primary" id="startQuizBtn">
+                                <i class="fa-solid fa-play"></i> Start <span id="startBtnSubject">Mathematics</span> Quiz
+                            </button>
+                        </div>
+
+                        <!-- Active Quiz Screen -->
+                        <div class="quiz-screen hidden" id="quizActiveScreen">
+                            <div class="quiz-meta">
+                                <span class="quiz-progress-text" id="qProgress">Question 1 of 4</span>
+                                <span class="quiz-timer" id="qTimer"><i class="fa-regular fa-clock"></i> 0:00</span>
+                            </div>
+                            <div class="quiz-question-container">
+                                <span class="quiz-topic" id="qTopic">Topic: Matrices & Determinants</span>
+                                <p class="quiz-question" id="qText">If A is a square matrix of order 3, and |A| = 5, what is |adj A|?</p>
+                            </div>
+                            <div class="quiz-options-list" id="qOptions">
+                                <!-- Generated options -->
+                            </div>
+                            <div class="quiz-feedback hidden" id="qFeedback">
+                                <div class="feedback-status" id="feedbackStatus">
+                                    <i class="fa-solid fa-circle-check"></i> Correct!
+                                </div>
+                                <p class="feedback-explanation" id="feedbackExplanation">
+                                    Explanation goes here.
+                                </p>
+                                <button class="btn btn-primary" id="nextQuestionBtn">Next Question <i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Quiz End Screen -->
+                        <div class="quiz-screen hidden" id="quizEndScreen">
+                            <i class="fa-solid fa-circle-check quiz-end-icon"></i>
+                            <h3>Quiz Completed!</h3>
+                            <p>You did a great job revising <strong id="endSubject">Mathematics</strong>.</p>
+                            <div class="score-display">
+                                <span class="score-num" id="endScore">3/4</span>
+                                <span class="score-percent" id="endPercent">(75%)</span>
+                            </div>
+                            <div class="quiz-end-actions">
+                                <button class="btn btn-secondary" id="retryQuizBtn"><i class="fa-solid fa-rotate-right"></i> Practice Again</button>
+                                <button class="btn btn-primary" id="finishQuizBtn"><i class="fa-solid fa-check"></i> Complete & Save</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- ================= RIGHT SIDEBAR: Advanced Calculator ================= -->
+        <aside class="sidebar right-sidebar">
+            <div class="calculator-container">
+                <div class="calculator-header">
+                    <i class="fa-solid fa-calculator"></i>
+                    <h3>Advanced Calculator</h3>
+                </div>
+
+                <!-- Calculator Display -->
+                <div class="calc-display-wrapper">
+                    <div class="calc-expression-display" id="calcExpr"></div>
+                    <div class="calc-result-display" id="calcRes">0</div>
+                </div>
+
+                <!-- Calculator Keypad -->
+                <div class="calc-keypad">
+                    <!-- Row 1: Scientific functions -->
+                    <button class="btn-calc btn-scientific" onclick="pushToken('sin(')">sin</button>
+                    <button class="btn-calc btn-scientific" onclick="pushToken('cos(')">cos</button>
+                    <button class="btn-calc btn-scientific" onclick="pushToken('tan(')">tan</button>
+                    <button class="btn-calc btn-action" onclick="clearCalculator()">C</button>
+                    <button class="btn-calc btn-action" onclick="backspaceCalculator()"><i class="fa-solid fa-backspace"></i></button>
+
+                    <!-- Row 2: Scientific 2 -->
+                    <button class="btn-calc btn-scientific" onclick="pushToken('log(')">log</button>
+                    <button class="btn-calc btn-scientific" onclick="pushToken('ln(')">ln</button>
+                    <button class="btn-calc btn-scientific" onclick="pushToken('sqrt(')">√</button>
+                    <button class="btn-calc btn-scientific" onclick="pushToken('^')">xʸ</button>
+                    <button class="btn-calc btn-operator" onclick="pushToken('/')">÷</button>
+
+                    <!-- Row 3: Numbers & Basic Math -->
+                    <button class="btn-calc btn-scientific" onclick="pushToken('pi')">π</button>
+                    <button class="btn-calc btn-num" onclick="pushToken('7')">7</button>
+                    <button class="btn-calc btn-num" onclick="pushToken('8')">8</button>
+                    <button class="btn-calc btn-num" onclick="pushToken('9')">9</button>
+                    <button class="btn-calc btn-operator" onclick="pushToken('*')">×</button>
+
+                    <!-- Row 4: Numbers & Basic Math -->
+                    <button class="btn-calc btn-scientific" onclick="pushToken('e')">e</button>
+                    <button class="btn-calc btn-num" onclick="pushToken('4')">4</button>
+                    <button class="btn-calc btn-num" onclick="pushToken('5')">5</button>
+                    <button class="btn-calc btn-num" onclick="pushToken('6')">6</button>
+                    <button class="btn-calc btn-operator" onclick="pushToken('-')">-</button>
+
+                    <!-- Row 5: Numbers & Basic Math -->
+                    <button class="btn-calc btn-scientific" onclick="pushToken('(')">(</button>
+                    <button class="btn-calc btn-num" onclick="pushToken('1')">1</button>
+                    <button class="btn-calc btn-num" onclick="pushToken('2')">2</button>
+                    <button class="btn-calc btn-num" onclick="pushToken('3')">3</button>
+                    <button class="btn-calc btn-operator" onclick="pushToken('+')">+</button>
+
+                    <!-- Row 6: Zero & Decimal & Equals -->
+                    <button class="btn-calc btn-scientific" onclick="pushToken(')')">)</button>
+                    <button class="btn-calc btn-num btn-double" onclick="pushToken('0')">0</button>
+                    <button class="btn-calc btn-num" onclick="pushToken('.')">.</button>
+                    <button class="btn-calc btn-equals" onclick="evaluateExpression()">=</button>
+                </div>
+
+                <!-- Calculator History -->
+                <div class="calc-history">
+                    <div class="history-title">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        <span>Calculation History</span>
+                    </div>
+                    <ul class="history-list" id="calcHistoryList">
+                        <li class="history-empty">No calculations yet</li>
+                    </ul>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Custom Script -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
